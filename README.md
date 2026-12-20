@@ -1,89 +1,72 @@
-# GameDevUtopia Website Frontend
+# GameDevUtopia website (Next.js)
 
-Welcome to the GameDevUtopia Website Frontend repository. This project is built using Next and Tailwind to provide a fast and modern frontend experience.
+The GDU site, ported from the original React + Vite app (`../gdu-website`) to **Next.js 15 (App Router)**.
+The design is unchanged: same CSS, same markup, same assets. Screenshots of every page were compared with the
+Vite version at desktop and mobile widths and match pixel for pixel.
 
+## Run
 
-## About
-This project is the frontend part of the GameDevUtopia website. It leverages the power of NextJS for building user interfaces and Vite for fast and optimized development and build processes. Additionally, it utilizes Tailwind CSS for utility-first CSS styling.
+```bash
+npm install
+cp .env.example .env.local   # set NEXT_PUBLIC_BASE_URL (backend URL)
+npm run dev                  # http://localhost:3000
+npm run build                # static export -> ./out (what the GitHub Pages workflow publishes)
+```
 
-### Technologies Used
-- Next:A React-based framework for building server-rendered web applications with enhanced performance and scalability.
-- Tailwind CSS: A utility-first CSS framework for rapid UI development.
-- Axios : A promise-based HTTP client for making API requests and handling responses in the frontend.
-- Next.js App Router : Provides file-based routing, enabling easy and dynamic route management for the website's navigation.
+`next.config.mjs` uses `output: "export"`, so `npm start` is not used; serve `./out` with any static server.
 
-## Installation
+## Discord login
 
-To get a local copy up and running, follow these simple steps:
+The login button talks to the club backend (`GDU-Club-Website-BE`, unchanged) via `NEXT_PUBLIC_BASE_URL`
+(GitHub secret `BASE_URL` in CI; falls back to https://api.gamedevutopia.in, the AWS deployment that has the auth routes; the Render URL is an older deployment without them):
 
-1. **Clone the repository:**
+- **Login / Join GDU** -> `{BASE}/api/auth/login` -> Discord -> backend sets the `uid` cookie and redirects back.
+- Signed in: navbar shows avatar + name; **Profile** opens the server-status popup (`/api/auth/discord/getUserData`)
+  with a **Join Server** button (`/api/auth/discord/addToGuild`); **Logout** -> `{BASE}/api/auth/logout`.
+- "Join GDU" in the "Insert coin" section starts the login, or opens the popup when already signed in.
+- Code: `src/utils/auth.js`, `src/components/DiscordAuth.jsx` (+ `.css`), `src/components/LoginButton.jsx`.
+- The cookie is only readable on `localhost` or `.gamedevutopia.in`, and the backend's `FRONTEND_URL` /
+  `DISCORD_REDIRECT_URI` must point at this site.
 
-    ```sh
-    git clone https://github.com/Game-Dev-Utopia/Game-Dev-Utopia.github.io
-    ```
+## Layout
 
-2. **Navigate to the project directory:**
+```
+src/app/
+  layout.jsx      html shell, fonts, metadata, boot-screen guard script
+  AppShell.jsx    BootScreen, Cursor, Navbar, Footer, GameModal, hash links (#play-now, #play-<id>), SFX
+  styles.js       ALL CSS imports, in the original bundle order (index.css last - keep it that way)
+  page.jsx        /          -> views/Home.jsx
+  team/ games/ designs/      -> views/*Page.jsx
+  not-found.jsx   unknown URLs render Home (same as the old SPA fallback)
+src/components/   UI sections + their .css
+src/views/        page-level components (was src/pages; renamed so Next doesn't treat it as the Pages Router)
+src/data/         all site copy: site.js, team.js, games.js, designs.js
+public/           images, media, design-media, arcade/ (web-converted games), play/ (island game build)
+scripts/          web-games (LOVE -> web) and import-designs pipelines, unchanged
+```
 
-    ```sh
-    cd Game-Dev-Utopia.github.io
-    ```
+## Notes on the port
 
-3. **Install dependencies:**
+- Components are client components (`"use client"`); they use hooks, `window`, `sessionStorage`, `localStorage`.
+- `react-router-dom` was replaced with `next/link` and `usePathname`. The `#play-now` / `#play-<id>` links still work;
+  `AppShell` watches `history.pushState` because Next changes hashes without a `hashchange` event.
+- Hydration guards: the IST clock and the SFX toggle start with placeholders and fill in after mount; the boot screen
+  is hidden before first paint for repeat visits by a tiny inline script in `layout.jsx`.
+- `<img>` and the Google Fonts `<link>` tags are kept as-is on purpose (no `next/image` / `next/font`) so rendering
+  stays identical.
+- CSS order matters: `src/app/styles.js` imports component CSS first and `index.css` last, as the Vite build did.
+  Importing CSS elsewhere can change the cascade (for example the hero title's line-height).
+- Unknown URLs render Home but now return HTTP 404 (the old SPA returned 200).
 
-    ```properties
-    npm install
-    ```
+## Editing content
 
-4. **Run the project:**
+Same as before: copy lives in `src/data/*.js`. See the pipelines in `scripts/` for games and designs.
+Note: `scripts/import-designs/import.py` writes to `public/design-media/` and `src/data/designs.js`, and
+`scripts/web-games/convert.py` writes to `public/arcade/`; both paths exist in this project.
 
-    ```properties
-    npm run dev
-    ```
+## Known loose ends (carried over from the old site, not changed here)
 
-## Contribution Guide
-
-Thank you for considering contributing to our project! We appreciate your interest and look forward to collaborating with you. To ensure effective cooperation, please adhere to the guidelines provided in this document.
-
-## Naming Conventions
-
-### Commit Messages
-
-#### Single Change Format
-
-**Please follow this format for commit messages:**
-
-**Message**: `<type>(<scope>): <subject>`
-
-**Types**: new, add, fix, docs, style, refactor, test
-
-**Examples**:
-- `new(home): created home page`
-- `add(auth): added login functionality`
-- `fix(navbar): resolve dropdown issue`
-
-#### Multiple Changes Format
-
-**Please follow this format for multiple changes:**
-
-**Message**: `<Action>`
-
-**Description**: `[ <type>(<scope>): <subject> ]`
-
-**Actions**: Major changes, Minor changes, Bug fixes
-
-**Examples**:
-- **Message**: `Minor changes`
-- **Description**: 
-  - `add(auth): added login functionality`
-  - `fix(navbar): resolve dropdown issue`
-
-### Component Naming
-
-For Next components:
-- **Component Names:** Use PascalCase.
-  - Example: `UserProfile`, `LoginButton`
-
-
-## Contact
-
-For any questions or inquiries, please contact.
+- "Join GDU" scrolls to the footer; there is no sign-up form yet.
+- Footer Instagram still points at the GDU PICT account; verify the IIIT Kottayam address.
+- `SHOWCASE.credit` has no creator name; the IIITK council list is empty.
+- Clone Escape's description in `games.js` contains garbled emoji characters.

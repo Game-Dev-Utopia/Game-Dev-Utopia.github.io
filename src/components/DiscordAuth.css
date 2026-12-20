@@ -1,0 +1,172 @@
+/* Navbar login / user menu */
+.nav-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  font: 600 12px var(--f-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cream);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-login:hover,
+.nav-login[aria-expanded="true"] {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.nav-login.is-user {
+  padding: 0 10px 0 6px;
+}
+
+.nav-login.is-user img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-caret {
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.nav-user {
+  position: relative;
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 5;
+  min-width: 160px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+}
+
+.nav-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  font: 600 12px var(--f-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.nav-menu button:last-child {
+  border-bottom: 0;
+}
+
+.nav-menu button:hover {
+  background: var(--panel-2);
+  color: var(--gold);
+}
+
+@media (max-width: 1280px) {
+  .nav-login-label {
+    display: none;
+  }
+
+  .nav-login {
+    padding: 0 10px;
+  }
+
+  .nav-login.is-user {
+    padding: 0 8px 0 6px;
+  }
+
+  .nav-caret {
+    display: none;
+  }
+}
+
+/* Profile / join-server popup */
+.dc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 5, 7, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.dc-box {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 36px 28px 28px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.dc-x {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  font: 400 28px/1 var(--f-ui);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.dc-x:hover {
+  color: var(--gold);
+}
+
+.dc-avatar {
+  display: block;
+  margin: 0 auto 14px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 11px var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.dc-name {
+  margin-top: 8px;
+  font: 400 26px var(--f-display);
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+
+.dc-text {
+  min-height: 3em;
+  margin: 12px 0 22px;
+  color: var(--muted);
+}
+
+.dc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}

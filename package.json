@@ -1,57 +1,19 @@
 {
-  "name": "webiste-2024",
-  "version": "0.1.0",
+  "name": "gdu-main-website",
   "private": true,
+  "version": "1.0.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "next start"
   },
   "dependencies": {
-    "@babel/runtime": "^7.25.0",
-    "@emotion/react": "^11.11.3",
-    "@emotion/styled": "^11.11.0",
-    "@fortawesome/fontawesome-svg-core": "^6.5.1",
-    "@fortawesome/free-solid-svg-icons": "^6.5.1",
-    "@fortawesome/react-fontawesome": "^0.2.0",
-    "@material-tailwind/react": "^2.1.10",
-    "@mui/icons-material": "^5.15.6",
-    "@mui/material": "^5.15.6",
-    "@radix-ui/react-accordion": "^1.1.2",
-    "@radix-ui/react-avatar": "^1.0.4",
-    "@radix-ui/react-dropdown-menu": "^2.0.6",
-    "@radix-ui/react-slot": "^1.0.2",
-    "@react-spring/parallax": "^9.7.3",
-    "axios": "^1.6.8",
-    "class-variance-authority": "^0.7.0",
-    "clsx": "^2.1.0",
-    "embla-carousel-react": "^8.0.2",
-    "fuse.js": "^7.0.0",
-    "js-cookie": "^3.0.5",
-    "lucide-react": "^0.363.0",
-    "next": "^14.1.0",
-    "react": "^18",
-    "react-countdown": "^2.3.5",
-    "react-dom": "^18",
-    "react-fast-marquee": "^1.6.5",
-    "react-icons": "^4.12.0",
-    "react-iframe": "^1.8.5",
-    "react-responsive-carousel": "^3.2.23",
-    "react-slick": "^0.30.2",
-    "react-toastify": "^10.0.5",
-    "sharp": "^0.33.2",
-    "swiper": "^11.1.1",
-    "tailwind-merge": "^2.2.2",
-    "tailwindcss-animate": "^1.0.7"
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@headlessui/react": "^1.7.18",
-    "autoprefixer": "^10.0.1",
-    "eslint": "^8",
-    "eslint-config-next": "14.0.4",
-    "postcss": "^8",
-    "tailwindcss": "^3.3.0",
-    "typewriter-effect": "^2.21.0"
+    "love.js": "^11.4.1"
   }
 }
